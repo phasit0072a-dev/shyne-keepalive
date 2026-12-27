@@ -1,0 +1,17 @@
+name: SHYNE Bot 24/7 Keep-Alive
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ping SHYNE Discord Bot on Render
+        run: |
+          echo "Pinging https://shyne-discord-bot.onrender.com/health ..."
+          curl -fsS --max-time 30 --retry 2 --retry-delay 5 https://shyne-discord-bot.onrender.com/health
+          echo ""
